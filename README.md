@@ -22,21 +22,19 @@ This project is a TicTacToe game in the terminal. Players choose a mode, and pla
 ## How It Works
 The game runs as a series of phases, each representing a menu or a move:
 
-| Phase Meaning |
+1: Choose game mode
 
-| 1 Choose game mode |
+2: Player move (vs computer)
 
-| 2 Player move (vs computer) |
+3: Computer move
 
-| 3 Computer move |
+4: Enter Player 2 name
 
-| 4 Enter Player 2 name |
+5: Player 1 move (vs player)
 
-| 5 Player 1 move (vs player) |
+6: Player 2 move (vs player)
 
-| 6 Player 2 move (vs player) |
-
-| 7 Stats screen |
+7: Stats screen
 
 Before every phase, the game checks for a winner: three X's or three O's in a row ends the game, and a full board with no winner is a tie. Input is checked, so only numbers 1 to 9 are accepted, and typing “stop” at any point returns to the main menu.
 
