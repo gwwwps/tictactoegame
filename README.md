@@ -2,7 +2,7 @@
 
 A command line TicTacToe game written in Ruby with two game modes (PvP and PvC), with a computer algorithm. 
 
-!screenshot
+![Gameplay screenshot](TicTacToeGameplay.png)
 
 ## Overview
 This project is a TicTacToe game in the terminal. Players choose a mode, and play on a 3×3 board that updates after every move. To start, run:
