@@ -10,7 +10,7 @@ This project is a TicTacToe game in the terminal. Players choose a mode, and pla
     ruby game.rb
 
 ## Video Demo
-![Video demo](https://youtu.be/Rf5CIwNS3k8?si=dJ2HqckT2186rWxm)
+[![Video demo](TicTacToeGameplay.png)](https://youtu.be/Rf5CIwNS3k8?si=dJ2HqckT2186rWxm)
 
 ## Game Modes
 **Player vs Computer:** The player plays X and the computer plays O. The computer picks the position with the most possible ways to win, but will always block first if the player has two in a row. But if the computer itself has 2 in a row, and the 3rd space is free, it will take the win.
