@@ -1,64 +1,45 @@
-# ruby-cli-template
+# TicTacToe – Ruby Command Line Game
 
-Use this repository as a template for your Ruby CLI (command line interface) project.
+A command line TicTacToe game written in Ruby with two game modes (PvP and PvC), with a computer algorithm. 
 
-- Ruby version: `3.2.1`
+!screenshot
 
-This is the game of tictactoe
-To start, run game.rb
+## Overview
+This project is a TicTacToe game in the terminal. Players choose a mode, and play on a 3×3 board that updates after every move. To start, run:
 
-The game starts by entering the username of Player1, or just your name. 
-There are two invalid names: 
-"stop" in any form - reserved for a command to come back in main menu at any point of the game
-"no_name_player_pppppppppppppppppppppppp" - reserved for a computer
+    ruby game.rb
 
-The name that you entered will be stored and then can be used to access players stats. CASE MATTERS
+## Game Modes
+**Player vs Computer:** The player plays X and the computer plays O. The computer picks the position with the most possible ways to win, but will always block first if the player has two in a row. But if the computer itself has 2 in a row, and the 3rd space is free, it will take the win.
 
-Then you choose the mode that you want to play.
-To choose a mode you have to enter the number provided
-When you choose a mode you enter a new phase. Each phase represents different menu or move. The meaning of each phase:
+**Player vs Player:** enter a second player's name. If that name already exists, the stored player is loaded. Otherwise a new one is created. Who goes first is randomized, and the current turn is shown below the board.
 
-1 - chosing the mode
-2 - player move(against computer)
-3 - computer move
-4 - choosing name for player2
-5 - player1 move(against player)
-6 - player2 move
-7 - check stats screen
+**Check Stats:** enter a player's name to see their history of wins, losses, and ties. Stats update automatically at the end of each game.
 
----------------------------------------------------------------------------------------------------------------------------
+## How It Works
+The game runs as a series of phases, each representing a menu or a move:
 
-Against computer: 
+| Phase | Meaning |
 
-Player will have X's, computer will have O's
+| 1 | Choose game mode |
+| 2 | Player move (vs computer) |
+| 3 | Computer move |
+| 4 | Enter Player 2 name |
+| 5 | Player 1 move (vs player) |
+| 6 | Player 2 move (vs player) |
+| 7 | Stats screen |
 
-In this mode you will play against computer algorithm. The algorithm chooses the position with the most amount of posiibilities to win. However, if the player is about to win(has 2 X's out of 3), the computer will choose a move to stop player from winning EVEN if the computer himself is about to win. 
+Before every phase, the game checks for a winner: three X's or three O's in a row ends the game, and a full board with no winner is a tie. Input is checked, so only numbers 1 to 9 are accepted, and typing “stop” at any point returns to the main menu.
 
-In this mode, just like in "Against player" you will have to enter valid number between 1 and 9 (inclusive), otherwise it will ask you to put a different entry until you put in a valid one.
+## Project Structure
+- game.rb - main game loop and phase handling
+- player.rb - Player class that stores names and stats
+- computerAlgorithm.rb - computer algorithm to choose the move
+- additionalMethods.rb - board display, win checking, input validation
+- tests/ - tests for the computer algorithm and helper functions
 
-The field will be shown at the top of the console and will update after each move and set to default after the end of the game.
-
-
-Before every phase the algorithm checks if somebody has won. If there are 3 X's in a row, or there are 3 O's in the row, the game will stop and show the results. If all the positions are filled but nobody won it's a tie.
-
-
----------------------------------------------------------------------------------------------------------------------------
-
-Against player
-
-In this mode you will have to enter a name of the second player. If the player in already stored in the namesHash, than the Player with this name will be used. Otherwise a new Player will be created. 
-
-Player1 will have X's, Player2 will have O's
-The choice of who is going first is randomized. 
-
-The process is the same, but an additional move is added for the second player. The program will show who's turn it is by typing it below the field. 
-
-----------------------------------------------------------------------------------------------------------------------------
-
-Check stats
-
-In this menu you will be able to see the history of your games; amount of wins, losses and ties
-
-To check the stats, you will have to enter the name of the player you want to check. If the Player with such name doesn't exist yet, the program will ask for a different name. 
-
-The results are updated for each player after each game. The results can be updated only by the program and only at the end of the game and only via special code(which are easy to guess haha). 
+## Challenges & What I Learned
+- Designing the computer's priority logic so that it can create a move that will help it win or stop player from winning.
+- Validating user input so invalid entries never crash the game
+- Structuring the game as phases to keep menus and moves organized
+- Writing tests in Ruby to verify the algorithm's decisions
