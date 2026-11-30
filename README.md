@@ -9,6 +9,9 @@ This project is a TicTacToe game in the terminal. Players choose a mode, and pla
 
     ruby game.rb
 
+## Video Demo
+![Video demo](TicTacToeVideoDemo.mov)
+
 ## Game Modes
 **Player vs Computer:** The player plays X and the computer plays O. The computer picks the position with the most possible ways to win, but will always block first if the player has two in a row. But if the computer itself has 2 in a row, and the 3rd space is free, it will take the win.
 
@@ -49,3 +52,5 @@ Before every phase, the game checks for a winner: three X's or three O's in a ro
 - Validating user input so invalid entries never crash the game
 - Structuring the game as phases to keep menus and moves organized
 - Writing tests in Ruby to verify the algorithm's decisions
+
+
